@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>site legal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      color: #fff;
+      margin: 0;
+    }
+    button {
+      padding: 16px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    video {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 320px;
+      border-radius: 12px;
+      display: none;
+    }
+    .container {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="btn">clique aqui para recompensa</button>
+    <br />
+    <video id="video" autoplay playsinline></video>
+  </div>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const video = document.getElementById('video');
+
+    btn.addEventListener('click', async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true
+        });
+
+        video.srcObject = stream;
+        video.style.display = 'block';
+        btn.style.display = 'none';
+      } catch (err) {
+        alert('Permissão negada ou erro ao acessar câmera/microfone');
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
